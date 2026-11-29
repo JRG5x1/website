@@ -1,0 +1,19 @@
+# 5x1
+
+> 5x1 is a free public server for Jibo, the social robot, run by volunteers in the Jibo Revival Group community. It brings back "Hey Jibo" conversations, skills and software updates after Jibo's original servers shut down. There is no account to set up and nothing to self-host.
+
+- Free forever: 5x1's hosted services will stay free, with every feature included. There is no subscription, no paid tier and no account.
+- Free Agent Mode (AI chat) has a fair-use limit of 50 requests per 30 minutes per robot, so the servers can stay free for everyone.
+- Jibo's personal data (people, photos, settings) stays on the robot.
+- Setup: back Jibo up with the free DFU Mod Toolkit (Windows, Mac, Linux), then connect him to 5x1 with the BEep app (phone or computer) or a script over SSH. Video and steps: https://www.5x1.com/revive-jibo.html
+- The software is open source: https://github.com/Jibo-Revival-Group
+
+## Pages
+
+- [How do I revive my Jibo?](https://www.5x1.com/revive-jibo.html): step-by-step guide with video
+- [Is 5x1 safe?](https://www.5x1.com/is-5x1-safe.html)
+- [What 5x1 stores](https://www.5x1.com/what-5x1-stores.html)
+- [Why 5x1](https://www.5x1.com/why-5x1.html)
+- [Get started](https://www.5x1.com/get-started.html)
+- [Privacy policy](https://www.5x1.com/privacy.html)
+- [Jibo setup guide](https://jibo.guide)
