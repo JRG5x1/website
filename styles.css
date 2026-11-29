@@ -294,3 +294,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 }
 @media (prefers-reduced-motion: reduce) { .testimonial > :is(a, div) { transition: none; } .testimonial > a:hover { transform: none; } }
 @media (max-width: 700px) { .testimonials { padding-bottom: 48px; } .testimonial > :is(a, div) { padding: 24px 22px 22px; } }
+/* Homepage excerpts: cards share one height, with the link button at the bottom. */
+.testimonial-list.even { align-items: stretch; }
+.testimonial-list.even .testimonial > a { height: 100%; }
+.testimonial-list.even .testimonial-watch { margin-top: auto; }
