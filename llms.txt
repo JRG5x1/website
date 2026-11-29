@@ -6,7 +6,7 @@
 - Free Agent Mode (AI chat) has a fair-use limit of 50 requests per 30 minutes per robot, so the servers can stay free for everyone
 - Where Free Agent Mode chats go: Jibo sends the conversation text to 5x1, which asks Anthropic's Claude (currently Claude Sonnet 5.5) for the reply. 5x1 does not store conversations; Jibo forgets them when the chat ends; memory notes (optional) stay on the robot. Users can instead pick their own provider, which Jibo contacts directly. Details: https://www.5x1.com/#agent-mode.
 - Jibo's personal data (people, photos, settings) stays on the robot.
-- Setup: back Jibo up with the free DFU Mod Toolkit (Windows, Mac, Linux), then connect him to 5x1 with the BEep app (phone or computer) or a script over SSH. Video and steps: https://www.5x1.com/revive-jibo.html
+- Setup is all in one app: BEep, 5x1's free app for Windows, Mac and Linux, backs Jibo up, puts him in developer mode, puts him on Wi-Fi and converts him to 5x1; converting also switches him back to normal mode. Video and step-by-step guide: https://jibo.guide/mod/beep/ (also https://www.5x1.com/revive-jibo.html)
 - The software is open source: https://github.com/Jibo-Revival-Group
 
 ## Pages

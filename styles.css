@@ -298,3 +298,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .testimonial-list.even { align-items: stretch; }
 .testimonial-list.even .testimonial > a { height: 100%; }
 .testimonial-list.even .testimonial-watch { margin-top: auto; }
+/* "Setup is all in one app": text beside the video, stacked on narrow screens. */
+.setup-video { align-items: center; }
+.setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 22px; }
+@media (max-width: 1000px) { .setup-video { grid-template-columns: 1fr; gap: 28px; } }
