@@ -77,3 +77,11 @@
   reducedMotion.addEventListener('change', render);
   render();
 })();
+
+// Testimonial videos: the embed loads only when "More..." opens it, and stops when it closes.
+document.querySelectorAll('.testimonial-video .testimonial-toggle').forEach((box) => {
+  box.addEventListener('change', () => {
+    const frame = box.parentElement.querySelector('iframe[data-src]');
+    if (frame) frame.src = box.checked ? frame.dataset.src : 'about:blank';
+  });
+});

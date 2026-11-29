@@ -103,6 +103,14 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .page-intro h1 { font-size: clamp(42px, 5.8vw, 68px); }
 .page-lead { color: var(--muted); font-size: 19px; line-height: 1.75; max-width: 700px; }
 .content-section { padding: 0 0 64px; }
+.content-section > h2 { font-size: 30px; margin: 0 0 22px; letter-spacing: -.6px; }
+.page-updated { color: var(--muted); font-size: 13px; margin-top: 18px; }
+/* YouTube embeds (16:9) */
+.video-embed { position: relative; aspect-ratio: 16 / 9; max-width: 900px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-caption { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.need-list { margin: 0; padding-left: 20px; color: var(--muted); font-size: 16px; line-height: 1.9; max-width: 760px; }
+.need-list strong { color: var(--text); font-weight: 600; }
 .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; margin: 0; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .flow-grid h3 { font-size: 23px; margin: 16px 0 12px; }
 .flow-grid p { color: var(--muted); font-size: 14px; line-height: 1.8; }
@@ -126,7 +134,8 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .callout p { margin: 16px 0; font-size: 15px; line-height: 1.8; color: var(--muted); max-width: 760px; }
 .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .path-card { padding: 28px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; display: flex; flex-direction: column; align-items: flex-start; }
-.path-card h2 { font-size: 26px; }
+.path-card :is(h2, h3) { font-size: 26px; margin: 0; letter-spacing: -.4px; line-height: 1.2; }
+.path-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .path-card p { font-size: 15px; color: var(--muted); line-height: 1.8; margin: 18px 0 28px; }
 .path-card .button { margin-top: auto; width: 100%; gap: 12px; }
 .split-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; padding: 40px 0 64px; border-top: 1px solid var(--line); }
@@ -212,6 +221,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .privacy-mark { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border: 1px solid #467a59; border-radius: 50%; color: var(--green); background: linear-gradient(145deg, #254b34, #183222); box-shadow: inset 0 1px 0 #ffffff12, 0 3px 12px #0002; }
 .privacy-mark img { width: 24px; height: 24px; filter: invert(84%) sepia(34%) saturate(760%) hue-rotate(83deg) brightness(99%); }
 .section-intro strong { color: var(--text); font-weight: 600; }
+.section-intro a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .data-sale-promise h3 { font-size: 22px; margin: 0; }
 .data-sale-promise p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-top: 7px; }
 .open-section { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; padding: 56px 0 72px; border-top: 1px solid var(--line); }
@@ -268,6 +278,12 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .testimonial-toggle { position: absolute; opacity: 0; pointer-events: none; }
 .testimonial-more { display: none; align-self: flex-start; margin-top: 2px; padding: 7px 0; color: var(--green); font-size: 13px; font-weight: 600; cursor: pointer; }
 .testimonial-more:hover { text-decoration: underline; }
+.testimonial-video .video-embed { display: none; margin-top: 4px; }
+.testimonial-video .testimonial-toggle:checked ~ .video-embed { display: block; }
+.testimonial-video .testimonial-more { display: inline-block; }
+.testimonial-video .testimonial-toggle:checked ~ .testimonial-more::before { content: "Less"; }
+.testimonial-video .testimonial-toggle:checked ~ .testimonial-more { font-size: 0; }
+.testimonial-video .testimonial-toggle:checked ~ .testimonial-more::before { font-size: 13px; }
 .testimonial-toggle:focus-visible ~ .testimonial-more { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
 /* Side by side (two columns): a closed long card takes exactly the height of its row, and its words fade out at the bottom. */
 @media (min-width: 774px) {
