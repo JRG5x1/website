@@ -17,3 +17,4 @@
 - [Get started](https://www.5x1.com/get-started.html)
 - [Privacy policy](https://www.5x1.com/privacy.html)
 - [Jibo setup guide](https://jibo.guide)
+- [5x1 developer docs](https://docs.5x1.com/): build skills and themes for Jibo and publish them to the 5x1 Store
