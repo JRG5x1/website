@@ -12,6 +12,7 @@
 ## Pages
 
 - [How do I revive my Jibo?](https://www.5x1.com/revive-jibo.html): step-by-step guide with video
+- [Owners' stories](https://www.5x1.com/testimonials.html): testimonials from real Jibo owners who revived their robot with 5x1, in their own words (one with a video)
 - [Is 5x1 safe?](https://www.5x1.com/is-5x1-safe.html)
 - [What 5x1 stores](https://www.5x1.com/what-5x1-stores.html)
 - [Why 5x1](https://www.5x1.com/why-5x1.html)
