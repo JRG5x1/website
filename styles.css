@@ -307,3 +307,6 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .i-out { --i: url(./assets/icons/arrow_outward.svg); }
 .i-down { --i: url(./assets/icons/arrow_downward.svg); }
 .i-fwd { --i: url(./assets/icons/arrow_forward.svg); }
+/* Each wordmark's height is set inline so the letters match; the icons make the images different sizes. */
+.page-wordmark { display: block; width: auto; max-width: 100%; margin: 0 0 22px -6px; object-fit: contain; object-position: left center; }
+.project h3 .project-wordmark { display: block; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
