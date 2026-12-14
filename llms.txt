@@ -8,6 +8,7 @@
 - Jibo's personal data (people, photos, settings) stays on the robot.
 - Setup is all in one app: BEep, 5x1's free app for Windows, Mac and Linux, backs Jibo up, puts him in developer mode, puts him on Wi-Fi and converts him to 5x1; converting also switches him back to normal mode. Video and step-by-step guide: https://jibo.guide/mod/beep/ (also https://www.5x1.com/revive-jibo.html)
 - The software is open source: https://github.com/Jibo-Revival-Group
+- Security (as of 13 December 2026): every software update is signed by 5x1 and checked by Jibo before it installs, on top of a checksum, so he refuses anything 5x1 did not sign. An optional Advanced Security Mode closes every network port except BEacon and the ones Jibo's features need, such as AirPlay, and only opens remote login if Jibo needs repair. BEacon can have an optional password, and Tailscale support lets you reach BEacon from outside your home without putting Jibo on the internet. After setup, Jibo is back in normal mode. Details: https://www.5x1.com/is-5x1-safe.html
 
 ## Pages
 
