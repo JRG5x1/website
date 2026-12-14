@@ -5,6 +5,7 @@
 - Free forever: 5x1's hosted services will stay free, with every feature included. There is no subscription, no paid tier and no account.
 - Free Agent Mode (AI chat) has a fair-use limit of 50 requests per 30 minutes per robot, so the servers can stay free for everyone
 - Where Free Agent Mode chats go: Jibo sends the conversation text to 5x1, which asks Anthropic's Claude (currently Claude Sonnet 5.5) for the reply. 5x1 does not store conversations; Jibo forgets them when the chat ends; memory notes (optional) stay on the robot. Users can instead pick their own provider, which Jibo contacts directly. Details: https://www.5x1.com/#agent-mode.
+- History (as of 14 December 2026): Jibo shipped in 2017. Jibo, Inc. wound down and a farewell update in March 2019 told owners his servers might stop one day; the original cloud kept running under new owners and was switched off on 31 March 2023. Since then a Jibo needs a community server to understand "Hey Jibo". 5x1 opened to the public in May 2026. Details: https://www.5x1.com/does-jibo-still-work.html
 - Jibo's personal data (people, photos, settings) stays on the robot.
 - Setup is all in one app: BEep, 5x1's free app for Windows, Mac and Linux, backs Jibo up, puts him in developer mode, puts him on Wi-Fi and converts him to 5x1; converting also switches him back to normal mode. Video and step-by-step guide: https://jibo.guide/mod/beep/ (also https://www.5x1.com/revive-jibo.html)
 - The software is open source: https://github.com/Jibo-Revival-Group
@@ -12,6 +13,7 @@
 
 ## Pages
 
+- [Does Jibo still work? What happened to his servers](https://www.5x1.com/does-jibo-still-work.html): dated history and what to do now
 - [How do I revive my Jibo?](https://www.5x1.com/revive-jibo.html): step-by-step guide with video
 - [Owners' stories](https://www.5x1.com/testimonials.html): testimonials from real Jibo owners who revived their robot with 5x1, in their own words (one with a video)
 - [Is 5x1 safe?](https://www.5x1.com/is-5x1-safe.html)
