@@ -4,7 +4,7 @@
 <title>Revive Your Jibo Robot | Free Public Jibo Server | 5x1</title><meta name="description" content="Revive your Jibo robot with 5x1, the first public Jibo server: 100% free, no self-hosting, and no account system. Original Jibo behavior, privacy first, community skills and themes."><link rel="canonical" href="https://www.5x1.com/">
 <meta property="og:type" content="website"><meta property="og:title" content="Revive Your Jibo Robot | Free Public Jibo Server | 5x1"><meta property="og:description" content="Revive your Jibo robot with 5x1, the first public Jibo server: 100% free, no self-hosting, and no account system. Original Jibo behavior, privacy first, community skills and themes."><meta property="og:url" content="https://www.5x1.com/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Revive Your Jibo Robot | Free Public Jibo Server | 5x1"><meta name="twitter:description" content="Revive your Jibo robot with 5x1, the first public Jibo server: 100% free, no self-hosting, and no account system. Original Jibo behavior, privacy first, community skills and themes.">
-<link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=20261215b"><script type="application/ld+json">
+<link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=20261215c"><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -210,49 +210,49 @@
 </div>
 </div>
 <script>
-// Testimonial carousel: arrows move a whole view of cards so every quote ends fully shown; it also
-// advances by itself every 6 s and loops, pausing while hovered, focused, touched or the tab is hidden.
-// Reduced-motion users get no auto-advance. The list still scrolls by swipe, trackpad and keyboard.
+// Testimonial carousel: glides left continuously and forever (the cards are repeated once, hidden from
+// screen readers, and it wraps seamlessly). Pauses while hovered, focused, touched or the tab is hidden;
+// arrows glide one card either way. Reduced-motion users get a still list they scroll themselves.
 (function () {
   var list = document.getElementById('testimonial-carousel'), wrap = list.parentNode;
-  var buttons = document.querySelectorAll('.carousel-btn'), paused = false, timer = null;
+  var cards = [].slice.call(list.querySelectorAll('.testimonial')), SPEED = 30; // px per second
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function starts () {
-    var base = list.getBoundingClientRect().left - list.scrollLeft;
-    return [].map.call(list.querySelectorAll('.testimonial'), function (c) { return c.getBoundingClientRect().left - base - 2; });
-  }
-  function go (dir) {
-    var at = list.scrollLeft, max = list.scrollWidth - list.clientWidth, pos = starts(), target;
-    if (dir > 0) {
-      if (at >= max - 2) { target = 0; }
-      else {
-        // the first card that isn't fully in view becomes the first one shown
-        var right = at + list.clientWidth, cards = list.querySelectorAll('.testimonial'), i;
-        for (i = 0; i < pos.length; i++) { if (pos[i] + cards[i].offsetWidth > right + 2) { break; } }
-        target = i < pos.length ? Math.min(pos[i], max) : max;
-      }
-    } else {
-      if (at <= 2) { target = max; }
-      else {
-        var j = 0;
-        while (j < pos.length && pos[j] < at - list.clientWidth + 2) { j++; }
-        target = Math.max(0, Math.min(pos[j] !== undefined && pos[j] < at - 2 ? pos[j] : 0, max));
-      }
-    }
-    list.scrollTo({ left: target, behavior: still ? 'auto' : 'smooth' });
-  }
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () { go(Number(btn.dataset.dir)); restart(); });
+  cards.forEach(function (c) {
+    var copy = c.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true'); copy.setAttribute('inert', '');
+    copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+    list.appendChild(copy);
   });
-  function restart () {
-    clearInterval(timer);
-    if (!still) { timer = setInterval(function () { if (!paused && !document.hidden) { go(1); } }, 6000); }
+  var pos = 0, paused = false, last = 0, tween = null;
+  function setWidth () { return list.children[cards.length].offsetLeft - cards[0].offsetLeft; }
+  function step () { return cards[0].offsetWidth + 14; }
+  function wrapPos () { var w = setWidth(); pos = ((pos % w) + w) % w; }
+  function frame (t) {
+    var dt = last ? Math.min(t - last, 100) / 1000 : 0; last = t;
+    if (tween) {
+      var k = Math.min(1, (t - tween.start) / 450), e = 1 - Math.pow(1 - k, 3);
+      pos = tween.from + (tween.to - tween.from) * e;
+      if (k === 1) { tween = null; }
+    } else if (!paused && !still && !document.hidden) { pos += SPEED * dt; }
+    wrapPos(); list.scrollLeft = pos;
+    requestAnimationFrame(frame);
   }
+  document.querySelectorAll('.carousel-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var w = setWidth(), dir = Number(btn.dataset.dir);
+      if (dir < 0 && pos < step()) { pos += w; }
+      tween = { from: pos, to: pos + dir * step(), start: performance.now() };
+    });
+  });
+  // When the visitor scrolls by hand (swipe, trackpad, keyboard), continue from where they left it.
+  list.addEventListener('scroll', function () { if (!tween && Math.abs(list.scrollLeft - pos) > 2) { pos = list.scrollLeft; } }, { passive: true });
   function hold (on) { return function () { paused = on; }; }
   wrap.addEventListener('mouseenter', hold(true)); wrap.addEventListener('mouseleave', hold(false));
   wrap.addEventListener('focusin', hold(true)); wrap.addEventListener('focusout', hold(false));
-  list.addEventListener('touchstart', function () { paused = true; restart(); setTimeout(function () { paused = false; }, 8000); }, { passive: true });
-  restart();
+  var resume = null;
+  list.addEventListener('touchstart', function () { paused = true; clearTimeout(resume); }, { passive: true });
+  list.addEventListener('touchend', function () { resume = setTimeout(function () { paused = false; }, 3000); }, { passive: true });
+  requestAnimationFrame(frame);
 })();
 </script>
 </section>
