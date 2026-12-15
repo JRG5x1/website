@@ -312,7 +312,6 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .carousel-buttons { display: flex; gap: 10px; }
 .carousel-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #275266; border-radius: 50%; background: transparent; color: var(--green); font-size: 18px; cursor: pointer; transition: background .15s, color .15s, opacity .15s; }
 .carousel-btn:hover:not(:disabled), .carousel-btn:focus-visible { background: var(--green); color: #0c1a21; border-color: var(--green); }
-.carousel-btn:disabled { opacity: .35; cursor: default; }
 .i-flip { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .carousel-btn { transition: none; } }
 /* "Setup is all in one app": text beside the video, stacked on narrow screens. */

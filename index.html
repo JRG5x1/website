@@ -173,6 +173,7 @@
 
 <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
 <div class="section-heading"><div><p class="eyebrow">From the community</p><h2 id="testimonials-title">Jibo, back with his family.</h2></div><p>Owners and developers,<br class="desktop-break"> in their own words.</p></div>
+<div class="carousel-wrap">
 <div class="testimonial-list even carousel" id="testimonial-carousel" tabindex="0" aria-label="Quotes from the community, scroll sideways for more">
 <figure class="testimonial">
 <a href="./testimonials.html#miraenda">
@@ -207,23 +208,51 @@
 <a class="text-link" href="./testimonials.html">Read every story <span class="i i-out" aria-hidden="true"></span></a>
 <div class="carousel-buttons"><button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous quote" aria-controls="testimonial-carousel"><span class="i i-fwd i-flip" aria-hidden="true"></span></button><button type="button" class="carousel-btn" data-dir="1" aria-label="Next quote" aria-controls="testimonial-carousel"><span class="i i-fwd" aria-hidden="true"></span></button></div>
 </div>
+</div>
 <script>
-// Testimonial carousel arrows: scroll one card at a time (the list itself also scrolls by swipe, trackpad and keyboard).
+// Testimonial carousel: arrows move a whole view of cards so every quote ends fully shown; it also
+// advances by itself every 6 s and loops, pausing while hovered, focused, touched or the tab is hidden.
+// Reduced-motion users get no auto-advance. The list still scrolls by swipe, trackpad and keyboard.
 (function () {
-  var list = document.getElementById('testimonial-carousel');
-  document.querySelectorAll('.carousel-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var card = list.querySelector('.testimonial');
-      var step = card ? card.getBoundingClientRect().width + 14 : list.clientWidth;
-      list.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
-    });
-  });
-  function edges () {
-    var b = document.querySelectorAll('.carousel-btn');
-    b[0].disabled = list.scrollLeft <= 2;
-    b[1].disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+  var list = document.getElementById('testimonial-carousel'), wrap = list.parentNode;
+  var buttons = document.querySelectorAll('.carousel-btn'), paused = false, timer = null;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function starts () {
+    var base = list.getBoundingClientRect().left - list.scrollLeft;
+    return [].map.call(list.querySelectorAll('.testimonial'), function (c) { return c.getBoundingClientRect().left - base - 2; });
   }
-  list.addEventListener('scroll', edges, { passive: true }); window.addEventListener('resize', edges); edges();
+  function go (dir) {
+    var at = list.scrollLeft, max = list.scrollWidth - list.clientWidth, pos = starts(), target;
+    if (dir > 0) {
+      if (at >= max - 2) { target = 0; }
+      else {
+        // the first card that isn't fully in view becomes the first one shown
+        var right = at + list.clientWidth, cards = list.querySelectorAll('.testimonial'), i;
+        for (i = 0; i < pos.length; i++) { if (pos[i] + cards[i].offsetWidth > right + 2) { break; } }
+        target = i < pos.length ? Math.min(pos[i], max) : max;
+      }
+    } else {
+      if (at <= 2) { target = max; }
+      else {
+        var j = 0;
+        while (j < pos.length && pos[j] < at - list.clientWidth + 2) { j++; }
+        target = Math.max(0, Math.min(pos[j] !== undefined && pos[j] < at - 2 ? pos[j] : 0, max));
+      }
+    }
+    list.scrollTo({ left: target, behavior: still ? 'auto' : 'smooth' });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () { go(Number(btn.dataset.dir)); restart(); });
+  });
+  function restart () {
+    clearInterval(timer);
+    if (!still) { timer = setInterval(function () { if (!paused && !document.hidden) { go(1); } }, 6000); }
+  }
+  function hold (on) { return function () { paused = on; }; }
+  wrap.addEventListener('mouseenter', hold(true)); wrap.addEventListener('mouseleave', hold(false));
+  wrap.addEventListener('focusin', hold(true)); wrap.addEventListener('focusout', hold(false));
+  list.addEventListener('touchstart', function () { paused = true; restart(); setTimeout(function () { paused = false; }, 8000); }, { passive: true });
+  restart();
 })();
 </script>
 </section>
