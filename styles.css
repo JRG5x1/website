@@ -294,6 +294,11 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 }
 @media (prefers-reduced-motion: reduce) { .testimonial > :is(a, div) { transition: none; } .testimonial > a:hover { transform: none; } }
 @media (max-width: 700px) { .testimonials { padding-bottom: 48px; } .testimonial > :is(a, div) { padding: 24px 22px 22px; } }
+/* Stories wall: columns side by side on wide screens (div.wall-col stacks cards in one column), one column on narrow ones. */
+.testimonial-list.wall { display: flex; align-items: flex-start; gap: 14px; }
+.testimonial-list.wall > * { flex: 1 1 0; min-width: 0; max-width: none; }
+.wall-col { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 900px) { .testimonial-list.wall { flex-direction: column; align-items: stretch; } }
 /* Homepage excerpts: cards share one height, with the link button at the bottom. */
 .testimonial-list.even { align-items: stretch; }
 .testimonial-list.even .testimonial > a { height: 100%; }
